@@ -5,6 +5,7 @@
  * @var Boolean $updated
  * @var Mixed   $selection
  * @var String  $source
+ * @var String  $enqueue
  * @var String  $sitekey
  * @var String  $secretkey
  */
@@ -33,21 +34,35 @@ if( ! defined( 'ABSPATH' ) ) {
 	<form method="post">
 		<?php wp_nonce_field( 'iqfix_wpcf7_vers_select', 'iqfix_wpcf7_nonce' ); ?>
 
-		<label for="iqfix_recaptcha_version"><strong><?php esc_html_e( 'Select reCaptcha Usage', 'wpcf7-recaptcha' ); ?>:</strong></label><br />
-		<select id="iqfix_recaptcha_version" name="iqfix_recaptcha_version">
-			<option value="2" <?php selected( $selection, 2 ); ?>><?php esc_html_e( 'reCAPTCHA v2', 'wpcf7-recaptcha' ); ?></option>
-			<option value="0" <?php selected( $selection, 0 ); ?>><?php esc_html_e( 'Default reCAPTCHA v3 (Contact Form 7)', 'wpcf7-recaptcha' ); ?></option>
-		</select>
+		<div>
+			<label for="iqfix_recaptcha_version"><strong><?php esc_html_e( 'Select reCaptcha Usage', 'wpcf7-recaptcha' ); ?>:</strong></label><br />
+			<select id="iqfix_recaptcha_version" name="iqfix_recaptcha_version">
+				<option value="2" <?php selected( $selection, 2 ); ?>><?php esc_html_e( 'reCAPTCHA v2', 'wpcf7-recaptcha' ); ?></option>
+				<option value="0" <?php selected( $selection, 0 ); ?>><?php esc_html_e( 'Default reCAPTCHA v3 (Contact Form 7)', 'wpcf7-recaptcha' ); ?></option>
+			</select>
+		</div>
 
 		<p><?php esc_html_e( 'If you\'re not sure if your country blocks Google then you may leave this as default. Otherwise, if your country blocks google.com requests then please select the suggested recaptcha.net alternative below.', 'wpcf7-recaptcha' ); ?></p>
 
-		<label for="iqfix_recaptcha_source"><strong><?php esc_html_e( 'Select reCaptcha Source', 'wpcf7-recaptcha' ); ?>:</strong></label><br />
-		<select id="iqfix_recaptcha_source" name="iqfix_recaptcha_source">
-			<option value="google.com">google.com</option>
-			<option value="recaptcha.net" <?php selected( $source, 'recaptcha.net' ); ?>>recaptcha.net</option>
-		</select>
+		<div style="margin-bottom:1.1em;">
+			<label for="iqfix_recaptcha_source"><strong><?php esc_html_e( 'Select reCaptcha Source', 'wpcf7-recaptcha' ); ?>:</strong></label><br />
+			<select id="iqfix_recaptcha_source" name="iqfix_recaptcha_source">
+				<option value="google.com">google.com</option>
+				<option value="recaptcha.net" <?php selected( $source, 'recaptcha.net' ); ?>>recaptcha.net</option>
+			</select>
+		</div>
+
+		<div style="margin-bottom:1.1em;">
+			<label for="iqfix_recaptcha_enqueue"><strong><?php esc_html_e( 'Enqueue Globally or Localized', 'wpcf7-recaptcha' ); ?>:</strong></label><br />
+			<p style="margin-top: 0;"><?php esc_html_e( 'This plugin will try to localize enqueues to only pages with Contact Form 7. Enqueue Globally to display in popups, sidebars, and anywhere that may not be post content.', 'wpcf7-recaptcha' ); ?></p>
+			<select id="iqfix_recaptcha_enqueue" name="iqfix_recaptcha_enqueue">
+				<option value="global"><?php esc_html_e( 'Enqueue Globally', 'wpcf7-recaptcha' ); ?></option>
+				<option value="localized" <?php selected( $enqueue, 'localized' ); ?>><?php esc_html_e( 'Localized to Post Content', 'wpcf7-recaptcha' ); ?></option>
+			</select>
+		</div>
 
 		<?php if( is_network_admin() ) : ?>
+
 			<hr />
 			<h2><?php esc_html_e( 'Network Wide Settings', 'wpcf7-recaptcha' ); ?></h2>
 			<p><strong><?php esc_html_e( 'Please read all of the below before committing to these changes.', 'wpcf7-recaptcha' ); ?></strong></p>
@@ -76,6 +91,7 @@ if( ! defined( 'ABSPATH' ) ) {
 					</tr>
 				</tbody>
 			</table>
+
 		<?php endif; ?>
 
 		<?php submit_button( esc_html__( 'Submit', 'wpcf7-recaptcha' ), 'submit', 'iqfix_wpcf7_submit' ); ?>

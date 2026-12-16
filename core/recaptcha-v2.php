@@ -43,8 +43,10 @@ class Recaptcha_V2 {
 		add_action( 'setup_theme',        array( $this, 'manage_hooks' ) );
 		add_action( 'wpcf7_init',         array( $this, 'add_recaptcha_tag' ), 20 );
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_scripts' ), 50 );
-		add_action( 'wpcf7_admin_init',   array( $this, 'add_tag_generator' ), 45 );
 		add_action( 'wp_enqueue_scripts', array( $this, 'inline_css' ) );
+
+		// Admin
+		add_action( 'wpcf7_admin_init',   array( $this, 'add_tag_generator' ), 45 );
 
 	}
 
@@ -89,31 +91,12 @@ class Recaptcha_V2 {
 	 */
 	public function enqueue_scripts() {
 
-		// Return Early - Another integration already registered the API script.
-		if( wp_script_is( 'google-recaptcha', 'registered' ) ) {
+		if( ! $this->should_enqueue_scripts() ) {
 			return;
 		}
 
-		$source = \IQFix_WPCF7_Deity::verify_recaptcha_source( \WPCF7::get_option( 'iqfix_recaptcha_source' ) );
-		$url    = add_query_arg( array(
-			'hl'     => esc_attr( apply_filters( 'wpcf7_recaptcha_locale', get_locale() ) ),
-			'onload' => 'recaptchaCallback',
-			'render' => 'explicit',
-		), sprintf( 'https://www.%s/recaptcha/api.js', $source ) );
-
-		wp_register_script(
-			'wpcf7-recaptcha-controls',
-			\IQFix_WPCF7_Deity::get_asset_url( 'js/wpcf7-recaptcha-controls.js' ),
-			array(),
-			\IQFix_WPCF7_Deity::$version,
-			true
-		);
-		wp_register_script( 'google-recaptcha', $url, array( 'wpcf7-recaptcha-controls' ), '2.0', true );
-
-		// Full-site editing themes may render forms after ordinary enqueue detection.
-		if( function_exists( 'wp_is_block_theme' ) && wp_is_block_theme() ) {
-			wp_enqueue_script( 'google-recaptcha' );
-		}
+		$this->register_scripts();
+		wp_enqueue_script( 'google-recaptcha' );
 
 	}
 
@@ -130,6 +113,7 @@ class Recaptcha_V2 {
 	public function form_tag_handler( $tag ) {
 
 		if( ! wp_script_is( 'google-recaptcha', 'enqueued' ) ) {
+			$this->register_scripts();
 			wp_enqueue_script( 'google-recaptcha' );
 		}
 
@@ -149,6 +133,25 @@ class Recaptcha_V2 {
 		$html .= $this->noscript( \WPCF7_RECAPTCHA::get_instance()->get_sitekey() );
 
 		return sprintf( '<span class="wpcf7-form-control-wrap recaptcha" data-name="recaptcha">%s</span>', $html );
+
+	}
+
+
+	/**
+	 * Add alignment styles for the reCaptcha iframe.
+	 *
+	 * @return void
+	 */
+	public function inline_css() {
+
+		if( ! $this->should_enqueue_scripts() ) {
+			return;
+		}
+
+		$css  = '.wpcf7 .wpcf7-recaptcha iframe {margin-bottom: 0;}';
+		$css .= '.wpcf7 .wpcf7-recaptcha[data-align="center"] > div {margin: 0 auto;}';
+		$css .= '.wpcf7 .wpcf7-recaptcha[data-align="right"] > div {margin: 0 0 0 auto;}';
+		wp_add_inline_style( 'contact-form-7', $css );
 
 	}
 
@@ -184,21 +187,6 @@ class Recaptcha_V2 {
 		$recaptcha = Recaptcha::get_instance();
 
 		include dirname( __FILE__ ) . '/assets/views/tag-generator.php';
-
-	}
-
-
-	/**
-	 * Add alignment styles for the reCaptcha iframe.
-	 *
-	 * @return void
-	 */
-	public function inline_css() {
-
-		$css  = '.wpcf7 .wpcf7-recaptcha iframe {margin-bottom: 0;}';
-		$css .= '.wpcf7 .wpcf7-recaptcha[data-align="center"] > div {margin: 0 auto;}';
-		$css .= '.wpcf7 .wpcf7-recaptcha[data-align="right"] > div {margin: 0 0 0 auto;}';
-		wp_add_inline_style( 'contact-form-7', $css );
 
 	}
 
@@ -326,6 +314,57 @@ class Recaptcha_V2 {
 	/**------------------------------------------------------------------------------------------------ **/
 	/** :: Helper Methods :: **/
 	/**------------------------------------------------------------------------------------------------ **/
+	/**
+	 * Determine whether reCaptcha assets should be enqueued early.
+	 *
+	 * @return Boolean
+	 */
+	public function should_enqueue_scripts() {
+
+		$setting = \WPCF7::get_option( 'iqfix_recaptcha_enqueue', 'global' );
+		$enqueue = true;
+
+		if( 'localized' === $setting ) {
+			$content = get_the_content();
+			$enqueue = has_shortcode( $content, 'contact-form-7' ) || has_block( 'contact-form-7/contact-form-selector', $content );
+		}
+
+		return (bool)apply_filters( 'wpcf7_recaptcha_enqueue_scripts', $enqueue );
+
+	}
+
+
+	/**
+	 * Register the Google reCaptcha API and local controller scripts.
+	 *
+	 * @return void
+	 */
+	private function register_scripts() {
+
+		// Return Early - Another integration already registered the API script.
+		if( wp_script_is( 'google-recaptcha', 'registered' ) ) {
+			return;
+		}
+
+		$source = \IQFix_WPCF7_Deity::verify_recaptcha_source( \WPCF7::get_option( 'iqfix_recaptcha_source' ) );
+		$url    = add_query_arg( array(
+			'hl'     => esc_attr( apply_filters( 'wpcf7_recaptcha_locale', get_locale() ) ),
+			'onload' => 'recaptchaCallback',
+			'render' => 'explicit',
+		), sprintf( 'https://www.%s/recaptcha/api.js', $source ) );
+
+		wp_register_script(
+			'wpcf7-recaptcha-controls',
+			\IQFix_WPCF7_Deity::get_asset_url( 'js/wpcf7-recaptcha-controls.js' ),
+			array(),
+			\IQFix_WPCF7_Deity::$version,
+			true
+		);
+		wp_register_script( 'google-recaptcha', $url, array( 'wpcf7-recaptcha-controls' ), '2.0', true );
+
+	}
+
+
 	/**
 	 * Render the no-JavaScript reCaptcha fallback.
 	 *

@@ -136,6 +136,7 @@ class Admin_Settings {
 		$cf7_version = ( defined( 'WPCF7_VERSION' ) ) ? WPCF7_VERSION : \WPCF7::get_option( 'version', '0' );
 		$selection   = \WPCF7::get_option( 'iqfix_recaptcha', 2 );
 		$source      = \WPCF7::get_option( 'iqfix_recaptcha_source' );
+		$enqueue     = \WPCF7::get_option( 'iqfix_recaptcha_enqueue', 'global' );
 		$sitekey     = '';
 		$secretkey   = '';
 
@@ -143,6 +144,7 @@ class Admin_Settings {
 			$network_options = (array) get_site_option( 'network_iqfix_recaptcha', array() );
 			$selection       = $network_options['iqfix_recaptcha'] ?? 2;
 			$source          = ( ! empty( $network_options['recaptcha_source'] ) ) ? $network_options['recaptcha_source'] : '';
+			$enqueue         = ( ! empty( $network_options['recaptcha_enqueue'] ) ) ? $network_options['recaptcha_enqueue'] : 'global';
 			$sitekey         = ( ! empty( $network_options['sitekey'] ) ) ? $network_options['sitekey'] : '';
 			$secretkey       = ( ! empty( $network_options['secret'] ) ) ? $network_options['secret'] : '';
 		}
@@ -214,6 +216,10 @@ class Admin_Settings {
 			$value['iqfix_recaptcha_source'] = $network_options['recaptcha_source'];
 		}
 
+		if( ! isset( $value['iqfix_recaptcha_enqueue'] ) && isset( $network_options['recaptcha_enqueue'] ) ) {
+			$value['iqfix_recaptcha_enqueue'] = $network_options['recaptcha_enqueue'];
+		}
+
 		return $value;
 
 	}
@@ -254,8 +260,11 @@ class Admin_Settings {
 		$selection = absint( wp_unslash( $_POST['iqfix_recaptcha_version'] ) );
 		$source    = ( isset( $_POST['iqfix_recaptcha_source'] ) ) ? sanitize_text_field( wp_unslash( $_POST['iqfix_recaptcha_source'] ) ) : 'google.com';
 		$source    = \IQFix_WPCF7_Deity::verify_recaptcha_source( $source );
+		$enqueue   = ( isset( $_POST['iqfix_recaptcha_enqueue'] ) ) ? sanitize_key( wp_unslash( $_POST['iqfix_recaptcha_enqueue'] ) ) : 'global';
+		$enqueue   = in_array( $enqueue, array( 'global', 'localized' ), true ) ? $enqueue : 'global';
 
 		if( is_network_admin() && isset( $_POST['wpcf7_recaptcha_network'] ) && is_array( $_POST['wpcf7_recaptcha_network'] ) ) {
+
 			$network         = wp_unslash( $_POST['wpcf7_recaptcha_network'] );
 			$network_options = (array) get_site_option( 'network_iqfix_recaptcha', array() );
 			$secret          = ( isset( $network_options['secret'] ) ) ? $network_options['secret'] : '';
@@ -271,10 +280,15 @@ class Admin_Settings {
 				'secret'           => $secret,
 				'iqfix_recaptcha'  => $selection,
 				'recaptcha_source' => $source,
+				'recaptcha_enqueue' => $enqueue,
 			) );
+
 		} else {
+
 			\WPCF7::update_option( 'iqfix_recaptcha', $selection );
 			\WPCF7::update_option( 'iqfix_recaptcha_source', $source );
+			\WPCF7::update_option( 'iqfix_recaptcha_enqueue', $enqueue );
+
 		}
 
 		return true;
