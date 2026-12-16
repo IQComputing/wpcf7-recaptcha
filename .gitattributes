@@ -1,0 +1,6 @@
+# export-ignore ensures we don't zip these directories/files when packaged.
+# Some of these are "just in case" scenarios.
+/.github export-ignore
+/.wordpress-org export-ignore
+/vendor export-ignore
+/.gitattributes export-ignore
