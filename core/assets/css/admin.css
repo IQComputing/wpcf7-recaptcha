@@ -1,0 +1,12 @@
+/**
+ * Contact Form 7 reCaptcha admin styles.
+ *
+ * - Facebook
+ */
+
+/**
+ * Facebook
+ */
+#wpcf7RecaptchaFacebook      {margin-top: 40px;}
+#wpcf7RecaptchaFacebook a    {display: inline-block; margin-bottom: 12px;}
+#wpcf7RecaptchaFacebook img  {display: block; max-width: 100%; height: auto;}

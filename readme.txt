@@ -30,16 +30,15 @@ Once installed and configured it should be the same reCaptcha functionality you 
 1. Install this (ReCaptcha v2 for Contact Form 7) plugin
 1. Update Contact Form 7 to the latest version
 1. Re-add the reCaptcha version 2 API keys (if no keys are currently set). For more information you may read [How to Generate Google reCAPTCHA v2 Keys](https://www.iqcomputing.com/support/articles/generate-google-recaptcha-v2-keys/) by IQComputing and [Contact Form 7 documentation](https://contactform7.com/recaptcha-v2/ "Contact Form 7 reCaptcha(v2)")
-1. Using the left-hand admin navigation in the Contact Form 7 subpages click "reCaptcha Version" (Contact -> reCaptcha Version)
-1. Once on the "ReCaptcha v2 for Contact Form 7" settings page, select from the select list "reCaptcha Version 2" and click "save"
+1. Add the [recaptcha] form tag to each form you want to protect.
 
-Once the version 2 API keys are set, the version 2 has been selected in the plugin settings, all [recaptcha] tags will be replaced with the expected Google reCaptcha on all forms.
+The plugin defaults to reCAPTCHA v2. You can change the mode under Contact -> reCaptcha Version.
 
 == Frequently Asked Questions ==
 
 = Will this plugin work with Version 3 keys? =
 
-No and yes. Google reCaptcha has specific keys for each API. If you are doing an upgrade from a previous version of Contact Form 7 to the current version you will need to re-add the Version 2 API keys using the traditional method. That being said you can set the plugin usage to default and it will use the inherit Contact Form 7 reCaptcha Version 3 API.
+Each version requires its own keys. To use v3 keys, choose "Default reCAPTCHA v3 (Contact Form 7)" under Contact -> reCaptcha Version.
 
 = Where do I add my Version 2 keys? =
 
@@ -49,7 +48,7 @@ Under Contact -> Integration you can see a "reCAPTCHA" service box where you may
 
 If you have added the Version 2 keys and you still do not see the reCaptcha show up on your forms please check the following:
 
-1. In WordPress admin, under Contact -> reCaptcha Version please ensure that you have "reCaptcha Version 2" selected and saved.
+1. In WordPress admin, under Contact -> reCaptcha Version, check that "reCAPTCHA v2" is selected.
 1. On your contact forms please ensure that you have the [recaptcha] tag somewhere in the form.
 
 Should the above be correct, at this point it's time to open a support thread for us to look into the issue further.
