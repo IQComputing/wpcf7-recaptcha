@@ -1,11 +1,11 @@
 === ReCaptcha v2 for Contact Form 7 ===
 Contributors: iqcomputing
 Tags: contact-form-7, contact-form-7-recaptcha, recaptcha, spam
-Requires at least: 4.9
-Tested up to: 7.0
-Stable tag: 1.5.0
-License: GPLv2 or later
-License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Requires at least: 6.5
+Tested up to: 7.2
+Stable tag: 1.6.0
+License: GPLv3 or later
+License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
 Adds reCaptcha v2 from Contact Form 7 5.0.5 that was dropped on Contact Form 7 5.1
 
@@ -59,6 +59,12 @@ Should the above be correct, at this point it's time to open a support thread fo
 
 == Changelog ==
 
+= 1.6.0 (2027-12-16) =
+* Rewrites the core plugin to align with feature designs such as Live Rates for ShipStation.
+* Adds new wpcf7_recaptcha_enqueue_scripts filter hook for global vs localized enqueues. Thanks @cookierocks-com
+* Adds new setting option to enqueue local vs global. Default is to global enqueue for backwards compatibility.
+* Defines support for WordPress 7.2+
+
 = 1.5.0 (2026-06-05) =
 * Updated the "Tested up to" value to support 7.0+
 * Updates Contact Form 7 Tag Generator to v2, again.
@@ -66,10 +72,3 @@ Should the above be correct, at this point it's time to open a support thread fo
 = 1.4.8 (2024-11-13) =
 * Updated the "Tested up to" value to support 6.7+
 * Updates Contact Form 7 Tag Generator to v2
-
-= 1.4.7 (2024-05-22) =
-* Updated the "Tested up to" value to support 6.5+
-
-= 1.4.6 (2024-04-10) =
-* Improved desription text ( Thanks @rickcurran )
-* Tested and updated to support WordPress 6.5 Regina

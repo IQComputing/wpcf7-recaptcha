@@ -2,6 +2,18 @@
 
 This is to keep track of all changes the plugin undertakes. The readme.txt should only contain the most recent 3.
 
+= 1.6.0 =
+
+* Overview
+	* This is rewrite and reorganization to confirm with how we at IQComputing write plugins.
+		* Organized under /core/ and flat or feature based, similar to the Live Rates for ShipStation plugin.
+	* Adds new wpcf7_recaptcha_enqueue_scripts filter hook
+	* Adds new Local vs Global Enqueue setting.
+		* These will define how the plugin enqueues script assets.
+		* Global by default for backwards compatibility
+		* Thanks to Github user @cookierocks-com for the suggestion.
+	* Defines support for WordPress 7.2+
+
 = 1.5.0 =
 
 * Overview

@@ -2,10 +2,11 @@
 /**
  * Plugin Name: ReCaptcha v2 for Contact Form 7
  * Description: ReCaptcha v2 Fix for Contact Form 7 5.1 and later.
- * Version: 1.5.0
+ * Version: 1.6.0
  * Author: IQComputing
  * Author URI: https://www.iqcomputing.com/
- * License: GPL2
+ * License: GPLv3 or later
+ * License URI: https://www.gnu.org/licenses/gpl-3.0.html
  * Text Domain: wpcf7-recaptcha
  */
 
@@ -23,7 +24,7 @@ class IQFix_WPCF7_Deity {
 	 *
 	 * @var String
 	 */
-	public static $version = '1.5.0';
+	public static $version = '1.6.0';
 
 
 	/**
